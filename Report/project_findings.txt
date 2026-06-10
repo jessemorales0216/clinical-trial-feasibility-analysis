@@ -1,0 +1,213 @@
+# Healthcare Real-World Data (RWD) Patient Cohort Analysis
+
+## Project Objective
+
+Analyze synthetic healthcare data using SQLite to identify a Type 2 Diabetes patient cohort, evaluate medication utilization, examine related conditions, assess healthcare utilization patterns, and identify provider involvement in patient care.
+
+## Dataset Overview
+
+Total Patients: 111
+
+Total Condition Records: 7,635
+
+## Tables Loaded
+
+* patients
+* conditions
+* medications
+* encounters
+* procedures
+* observations
+* providers
+
+## Data Exploration
+
+Diagnosis column identified in conditions table:
+
+DESCRIPTION
+
+Diabetes-related diagnoses found:
+
+* Prediabetes (finding)
+* Diabetes mellitus type 2 (disorder)
+* Disorder of kidney due to diabetes mellitus (disorder)
+* Microalbuminuria due to type 2 diabetes mellitus (disorder)
+* Proteinuria due to type 2 diabetes mellitus (disorder)
+* Neuropathy due to type 2 diabetes mellitus (disorder)
+* Nonproliferative diabetic retinopathy due to type II diabetes mellitus
+
+## Cohort Analysis
+
+Unique patients with Type 2 Diabetes:
+
+6
+
+## Data Cleaning Notes
+
+* Initial medications import created incorrect column names and was re-imported using CSV headers.
+* Initial encounters import loaded all fields into a single text column due to an incorrect CSV import.
+* Encounters table was dropped and re-imported using CSV mode, restoring the proper schema and enabling encounter-level analysis.
+* Table schemas were validated using PRAGMA table_info() and .schema commands.
+
+Verified columns:
+
+* PATIENT
+* ENCOUNTER
+* DESCRIPTION
+* BASE_COST
+* TOTALCOST
+* REASONDESCRIPTION
+
+## Medication Exploration
+
+Medication names are stored in the DESCRIPTION column.
+
+Examples:
+
+* Clopidogrel 75 MG Oral Tablet
+* Simvastatin 20 MG Oral Tablet
+* Ibuprofen 200 MG Oral Tablet
+* Acetaminophen 325 MG Oral Tablet
+* Prednisone 5 MG Oral Tablet
+
+## SQL Skills Demonstrated
+
+* INNER JOINs
+* Aggregations (COUNT, COUNT DISTINCT)
+* GROUP BY
+* HAVING
+* ORDER BY
+* Subqueries
+* Cohort Identification
+* Healthcare Utilization Analysis
+* Data Validation and Data Cleaning
+
+## Tools Used
+
+* SQLite
+* SQL
+* Tableau
+* Healthcare Synthetic Patient Dataset
+* Command Line Interface (CLI)
+
+## Key Findings
+
+### Type 2 Diabetes Population
+
+* Identified 6 patients with a diagnosis of Type 2 Diabetes.
+* These patients served as the target population for the analysis.
+
+### Medication Analysis
+
+* Type 2 Diabetes patients were prescribed 43 unique medications.
+* Metformin was one of the most commonly prescribed medications, appearing in 4 of the 6 diabetic patients.
+* Other frequently prescribed medications included Simvastatin, Clopidogrel, Nitroglycerin, and Metoprolol.
+* The variety of medications suggests that many diabetic patients were managing multiple health conditions in addition to diabetes.
+
+### Related Conditions
+
+* All 6 diabetic patients were also associated with Metabolic Syndrome X and Hypertriglyceridemia.
+* Obesity, Anemia, and Prediabetes were also common findings within the diabetic population.
+* Several social and lifestyle factors such as stress and social isolation appeared in patient records.
+
+### Healthcare Utilization
+
+- Healthcare utilization varied significantly across diabetic patients.
+- Encounter counts ranged from 84 to 342 encounters per patient.
+- One patient had more than twice as many encounters as the next highest patient, indicating potentially higher care needs or more complex health conditions.
+- The variation in encounter frequency suggests differing levels of healthcare utilization within the diabetic population.
+- Type 2 Diabetes patients averaged approximately 151.7 healthcare encounters per patient.
+- Total encounter claim costs for the Type 2 Diabetes cohort exceeded $2.48 million.
+- The combination of high encounter volume and claim costs suggests that diabetic patients represent a population with substantial healthcare resource utilization.
+
+### High-Utilization Patient Analysis
+
+- The highest-utilization Type 2 Diabetes patient had 342 encounters and generated $826,278 in total claim costs.
+- The second-highest encounter count was 144 encounters, but this patient generated only $156,076 in total claim costs.
+- Another patient had 124 encounters but generated $555,084 in total claim costs.
+- This suggests that healthcare spending is influenced by both the number of encounters and the type or cost intensity of services received.
+
+### Encounter Type Analysis
+
+- Ambulatory encounters were the most common encounter type among Type 2 Diabetes patients, with 442 encounters.
+- Wellness visits accounted for 198 encounters, while outpatient visits accounted for 150 encounters.
+- Urgent care, emergency, and inpatient encounters occurred less frequently.
+- The distribution suggests that most diabetic patient interactions occurred through routine and preventive care settings rather than acute care environments.
+- Preventive and outpatient care appear to play a significant role in managing the diabetic population within the dataset.
+
+### Cost Analysis
+
+- The average claim cost per encounter for Type 2 Diabetes patients was $2,732.11.
+- Combined with the high encounter volume observed in the cohort, this suggests that diabetic patients account for substantial healthcare expenditures.
+- Monitoring encounter-level costs can help healthcare organizations identify opportunities to improve care efficiency and manage spending.
+
+### High-Cost Encounter Analysis
+
+- Encounter for check up (procedure) generated the highest total claim cost at approximately $914,927.
+- Ophthalmic examination and evaluation procedures generated approximately $365,472 in total claim costs.
+- Hospital admissions accounted for approximately $328,943 in claim costs.
+- Encounter for problem procedures generated approximately $327,741 in claim costs.
+- General patient examinations generated approximately $217,445 in claim costs.
+- Routine monitoring, eye examinations, and hospital-related services were among the largest contributors to healthcare spending within the diabetic cohort.
+
+### Average Encounter Cost Analysis
+
+- Average claim costs varied significantly across the Type 2 Diabetes cohort.
+- The highest average claim cost per encounter was $4,476.49.
+- The patient with the highest average encounter cost was not the patient with the highest encounter volume.
+- This suggests that some patients receive more expensive services per visit, even when they have fewer total encounters.
+- Average encounter cost provides additional insight beyond total spending and encounter volume when identifying potentially high-risk patients.
+
+### Clinical Complexity Analysis
+
+* Clinical complexity was measured using the number of unique conditions associated with each diabetic patient.
+* Unique condition counts ranged from 23 to 40 conditions per patient.
+* The most clinically complex patient had 40 unique conditions.
+* The least clinically complex patient had 23 unique conditions.
+* Significant variation in condition burden suggests differing levels of care management needs across the diabetic cohort.
+* Clinical complexity provides additional insight into patient health status beyond encounter counts and healthcare spending.
+
+### Cost vs Complexity Analysis
+
+* Clinical complexity did not perfectly correlate with healthcare spending.
+* The patient with the highest healthcare costs generated approximately $413,139 in total claim costs and had 37 unique conditions.
+* The most clinically complex patient had 40 unique conditions but generated lower total claim costs of approximately $277,542.
+* A patient with only 23 unique conditions generated approximately $207,766 in total claim costs.
+* These findings suggest that healthcare spending is influenced by factors beyond condition count alone, including encounter type, treatment intensity, and care setting.
+* Evaluating both clinical complexity and spending provides a more complete view of patient risk and resource utilization.
+
+### Provider Analysis
+
+* A total of 24 providers treated patients within the Type 2 Diabetes population.
+* One provider cared for 4 of the 6 diabetic patients, making them the most utilized provider in the dataset.
+* A second provider treated 2 diabetic patients.
+* The remaining providers each treated 1 diabetic patient.
+* Provider activity appears concentrated among a small number of providers, while most providers interacted with only a single diabetic patient.
+* This distribution may indicate that diabetic care is being coordinated through a limited number of primary providers while other providers are involved in specialized or occasional care.
+
+### Data Quality Findings
+
+* During data preparation, an import issue was identified in the encounters table where all fields were loaded into a single column.
+* The table was re-imported using CSV mode, restoring the correct schema and enabling encounter-level analysis.
+
+## Dashboard Overview
+
+A Tableau dashboard was developed to visualize key findings from the Type 2 Diabetes cohort analysis.
+
+Dashboard components included:
+
+* KPI cards displaying diabetic patient count, total claim costs, average claim cost, and average encounters per patient.
+* Total Claim Cost by Patient analysis.
+* Clinical Complexity by Patient analysis based on unique condition counts.
+* Cost vs Complexity scatter plot to evaluate the relationship between comorbidity burden and healthcare spending.
+* Executive summary section highlighting key findings and business insights.
+
+The dashboard was designed to support healthcare stakeholders in identifying high-cost patients, understanding utilization patterns, and evaluating the relationship between clinical complexity and healthcare expenditures.
+
+## Project Summary
+
+This project analyzed synthetic healthcare real-world data (RWD) using SQLite and Tableau to identify and evaluate a Type 2 Diabetes patient cohort. A cohort of 6 diabetic patients was identified from a population of 111 patients and analyzed across 7,635 condition records.
+
+The analysis examined medication utilization, co-occurring conditions, healthcare utilization patterns, claim costs, provider involvement, patient complexity, and healthcare spending drivers. Results showed substantial variation in encounter volume, clinical complexity, and total healthcare costs across diabetic patients. Clinical complexity ranged from 23 to 40 unique conditions per patient, while total claim costs exceeded $2.48 million across the cohort.
+
+A Tableau dashboard was developed to communicate key findings through cost analysis, patient complexity metrics, and cost-versus-complexity comparisons. The project demonstrated SQL-based cohort identification, healthcare utilization analysis, cost analysis, data validation, data cleaning, and dashboard development techniques commonly used in healthcare analytics and clinical research environments.

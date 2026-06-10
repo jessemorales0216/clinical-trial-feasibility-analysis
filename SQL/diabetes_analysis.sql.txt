@@ -1,0 +1,74 @@
+-- Identify Type 2 Diabetes Patients
+
+SELECT COUNT(DISTINCT PATIENT) AS diabetic_patients
+FROM conditions
+WHERE DESCRIPTION = 'Diabetes mellitus type 2 (disorder)';
+
+-- Unique Medications Prescribed
+
+SELECT COUNT(DISTINCT m.DESCRIPTION) AS unique_medications
+FROM medications m
+JOIN conditions c
+ON m.PATIENT = c.PATIENT
+WHERE c.DESCRIPTION = 'Diabetes mellitus type 2 (disorder)';
+
+-- Encounter Count Per Patient
+
+SELECT PATIENT,
+       COUNT(*) AS encounter_count
+FROM encounters
+WHERE PATIENT IN (
+    SELECT PATIENT
+    FROM conditions
+    WHERE DESCRIPTION = 'Diabetes mellitus type 2 (disorder)'
+)
+GROUP BY PATIENT
+ORDER BY encounter_count DESC;
+
+-- Total Claim Cost Per Patient
+
+SELECT PATIENT,
+       SUM(TOTAL_CLAIM_COST) AS total_claim_cost
+FROM encounters
+WHERE PATIENT IN (
+    SELECT PATIENT
+    FROM conditions
+    WHERE DESCRIPTION = 'Diabetes mellitus type 2 (disorder)'
+)
+GROUP BY PATIENT
+ORDER BY total_claim_cost DESC;
+
+-- Unique Conditions Per Patient
+
+
+WITH condition_summary AS (
+    SELECT PATIENT,
+           COUNT(DISTINCT DESCRIPTION) AS unique_conditions
+    FROM conditions
+    WHERE PATIENT IN (
+        SELECT PATIENT
+        FROM conditions
+        WHERE DESCRIPTION = 'Diabetes mellitus type 2 (disorder)'
+    )
+    GROUP BY PATIENT
+),
+cost_summary AS (
+    SELECT PATIENT,
+           SUM(TOTAL_CLAIM_COST) AS total_claim_cost
+    FROM encounters
+    WHERE PATIENT IN (
+        SELECT PATIENT
+        FROM conditions
+        WHERE DESCRIPTION = 'Diabetes mellitus type 2 (disorder)'
+    )
+    GROUP BY PATIENT
+)
+SELECT cs.PATIENT,
+       cs.unique_conditions,
+       co.total_claim_cost
+FROM condition_summary cs
+JOIN cost_summary co
+ON cs.PATIENT = co.PATIENT
+ORDER BY co.total_claim_cost DESC;
+
+-- Cost vs Clinical Complexity
