@@ -112,15 +112,27 @@ Python was used to automate analysis and generate visualizations directly from t
 
 ### Python Visualizations
 
-* Clinical Complexity by Patient
-* Cost vs Clinical Complexity
-* Medication Utilization Analysis
+#### Clinical Complexity by Patient
+
+![Clinical Complexity](Visualization/clinical_complexity.png)
+
+#### Medication Utilization Analysis
+
+![Medication Analysis](Visualization/medication_analysis.png)
+
+#### Cost vs Clinical Complexity
+
+![Cost vs Complexity](Visualization/cost_vs_complexity_python.png)
 
 ---
 
 ## Tableau Dashboard
 
 A Tableau dashboard was created to provide an interactive summary of findings.
+
+### Dashboard Preview
+
+![Diabetes Dashboard](Visualization/diabetes_dashboard.png)
 
 ### Dashboard Components
 
